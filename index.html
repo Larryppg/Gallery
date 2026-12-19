@@ -1,301 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>姜若曾的作品集</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="姜若曾的个人作品集。华中科技大学生物科学与金融双学士在读，做过 PDF 翻译、演讲排练、羽毛球复盘等工具。">
+  <title>姜若曾 · Larryppg</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23116e57' rx='8'/%3E%3Cg transform='rotate(38 16 16)' fill='white'%3E%3Cpath d='M6 5h20l-5 14H11Z M11 21h10a5 5 0 0 1-10 0'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-    <!-- 导航栏 -->
-    <nav>
-        <div class="nav-container">
-            <h2>姜若曾 Portfolio</h2>
-            <ul>
-                <li><a href="#about">关于我</a></li>
-                <li><a href="#skills">技能</a></li>
-                <li><a href="#projects">项目</a></li>
-                <li><a href="#contact">联系</a></li>
-            </ul>
+<body id="top">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M3.5 12h17M13 4l8 8-8 8"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="bird" viewBox="0 0 32 32"><g transform="rotate(38 16 16)">
+    <path d="M6 4Q8 1 11 4Q14 1 16 4Q19 1 21 4Q24 1 26 4L21 20H11Z" fill="currentColor"/>
+    <path d="M11 5 14 18 M16 5V18M21 5 18 18" stroke="#faf9f5" stroke-width="1.3"/>
+    <path d="M11 21.7H21V24A5 5 0 0 1 11 24Z" fill="currentColor"/></g></symbol>
+</svg>
+<a href="#main" class="skip">跳到正文</a>
+<header class="wrap topbar">
+  <a class="brand" href="#top" aria-label="姜若曾，回到顶部"><svg aria-hidden="true"><use href="#bird"/></svg>Larryppg</a>
+  <nav aria-label="主导航">
+    <a href="#projects">项目</a><a href="#about">关于我</a><a class="github" href="https://github.com/Larryppg">GitHub <svg class="ic"><use href="#out"/></svg></a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow"><i></i> 武汉 · 华中科技大学</p>
+      <h1>你好，我是<span>姜若曾</span><em>。</em></h1>
+      <p class="lead">我在华中科技大学读生物科学和金融。读论文时想把图注一起翻译，打完球想和搭档看看哪一拍没补到位，于是有了这些小工具。</p>
+      <div class="actions">
+        <a class="button" href="#projects">浏览作品 <svg class="ic down"><use href="#arr"/></svg></a>
+        <a class="textlink" href="#contact"><svg class="ic"><use href="#mail"/></svg>联系我</a>
+      </div>
+    </div>
+    <figure class="demo" aria-label="CourtVision 羽毛球双打站位示意">
+      <div class="gridbg"></div>
+      <svg viewBox="0 0 590 352" class="court" role="img" aria-labelledby="court-title">
+        <title id="court-title">双打站位模拟图。四名球员分为橙色和蓝色两队，虚线代表球的飞行轨迹。</title>
+        <defs>
+          <linearGradient id="lawn" x2="0.85" y2="1"><stop stop-color="#54b799"/><stop offset="1" stop-color="#198469"/></linearGradient>
+          <linearGradient id="rail"><stop stop-color="#214c47"/><stop offset="1" stop-color="#387466"/></linearGradient>
+          <linearGradient id="cone"><stop stop-color="#000" stop-opacity=".23"/><stop offset=".55" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+          <pattern id="mesh" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><path fill="none" stroke="#18372f" stroke-width="1" d="M4.5 0H0V4.5"/></pattern>
+          <filter id="shade" x="-30%" y="-35%" width="160%" height="205%"><feGaussianBlur stdDeviation="9"/></filter>
+          <g id="piece">
+            <ellipse cx="-5" cy="3" rx="16" ry="7" fill="#12382e" opacity=".25"/>
+            <path d="M-11 0v-4a11 5 0 0 1 22 0v4a11 5 0 0 1-22 0" fill="#153c36"/>
+            <ellipse cy="-4" rx="11" ry="5" fill="#fffce9"/>
+            <path d="M-8 -4Q-9 -9 -4 -17Q0 -19 4 -17Q9 -9 8 -4Q0 2 -8 -4" fill="currentColor"/>
+            <path d="M-8 -4Q-9 -9 -4 -17Q0 -19 4 -17Q9 -9 8 -4Q0 2 -8 -4" fill="url(#cone)"/>
+            <circle cy="-20" r="7" fill="currentColor"/><circle cy="-20" r="7" fill="url(#cone)"/>
+            <ellipse cx="-2" cy="-23.5" rx="3" ry="1.6" fill="#fff" opacity=".46"/>
+          </g>
+        </defs>
+        <path d="M16 199 362 58 574 158 228 299Z" fill="#153f33" opacity=".27" filter="url(#shade)" transform="translate(0 17)"/>
+        <path d="M16 199V213L228 313V299Z" fill="#153d36"/>
+        <path d="M228 313 574 172V158L228 299Z" fill="url(#rail)"/>
+        <path d="M16 199 362 58 574 158 228 299Z" fill="#286957"/>
+        <g transform="matrix(0.865,-0.3525,1.06,0.5,16,199)">
+          <rect width="400" height="200" fill="none" stroke="#175d4d"/>
+          <rect x="16" y="17" width="368" height="166" fill="url(#lawn)"/>
+          <path d="M16 17h368v166H16z M16 30h368 M16 170h368 M37 17v166 M363 17v166 M146 17v166 M254 17v166 M16 100h130 M254 100h130" stroke="#ecffe9" stroke-width="2" fill="none"/>
+          <path d="M200 13v174" stroke="#0f382c" stroke-width="3" opacity=".45"/>
+          <path d="M200 14l-26 3v166l26 3" fill="#14352e" opacity=".10"/>
+        </g>
+        <use id="p2" href="#piece" x="367" y="123" color="#4698ff"/>
+        <use id="p3" href="#piece" x="438" y="158" color="#4698ff"/>
+        <g transform="matrix(1,.4717,0,1,202,86)">
+          <rect y="2" width="186" height="30" fill="#174539" opacity=".2"/>
+          <rect y="2" width="186" height="30" fill="url(#mesh)"/>
+          <path d="M0 32H186" stroke="#1a4038" fill="none" stroke-width="2"/>
+          <path d="M0 0Q93 4 186 0" fill="none" stroke="white" stroke-width="4"/>
+        </g>
+        <path stroke="#1a3932" stroke-linecap="round" stroke-width="5" d="M202 83v52M388 171v52"/>
+        <path stroke="#f4d764" stroke-linecap="round" stroke-width="3" d="M202 84v9M388 172v9"/>
+        <use id="p0" href="#piece" x="138" y="196" color="#ff8049"/>
+        <use id="p1" href="#piece" x="253" y="208" color="#ff8049"/>
+        <path id="flight" d="M138 172 Q231 -58 367 99" fill="none" stroke="#163931" stroke-dasharray="4 7" stroke-width="2.4" stroke-linecap="round"/>
+        <g id="shuttle" transform="translate(246 39) rotate(48)">
+          <path d="M-5 4 -15 -13Q-7 -19 0 -14Q7 -19 15 -13L5 4Z" fill="#fffefa" stroke="#1d3b36" stroke-width="1.75"/>
+          <path d="M-7 -14 -2 3 M7 -14 2 3 M-11 -7 Q0 -10 11 -7" stroke="#1d3b36" stroke-width="1.4" fill="none"/>
+          <path d="M-5 4H5V7A5 5 0 0 1-5 7Z" fill="#ffe380" stroke="#1d3b36" stroke-width="1.7"/>
+        </g>
+      </svg>
+      <figcaption>
+        <div><a class="project-link" href="https://github.com/Larryppg/CourtVision">CourtVision <svg class="ic"><use href="#out"/></svg></a><span>双打站位模拟</span></div>
+        <div class="controls" hidden>
+          <button id="prev" aria-label="上一拍"><svg class="ic flip"><use href="#arr"/></svg></button>
+          <output aria-live="polite" id="count">01 / 05</output>
+          <button id="next" aria-label="下一拍"><svg class="ic"><use href="#arr"/></svg></button>
         </div>
-    </nav>
-
-    <!-- 个人简介 -->
-    <section id="about" class="section">
-        <div class="container">
-            <h1>👋 你好，我是姜若曾</h1>
-            <p class="intro">
-                一名热爱编程的数据分析师 / 全栈开发者 / 学生<br>
-                专注于数据可视化、机器学习和Web开发
-            </p>
-            <div class="about-content">
-                <p>
-                    🎓 就读于 华中科技大学 生物科学专业&金融专业<br>
-                    💼 擅长使用 Python、CPP 进行数据分析和Web开发<br>
-                    🌱 目前正在学习深度学习和云计算技术<br>
-                    📫 欢迎交流合作！
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 技能展示 -->
-    <section id="skills" class="section bg-light">
-        <div class="container">
-            <h2>💻 技能栈</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>前端开发</h3>
-                    <div class="skill-bar">
-                        <div class="skill-item">
-                            <span>HTML/CSS</span>
-                            <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span>JavaScript</span>
-                            <div class="progress"><div class="progress-bar" style="width: 75%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span>React</span>
-                            <div class="progress"><div class="progress-bar" style="width: 70%"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <h3>后端开发</h3>
-                    <div class="skill-bar">
-                        <div class="skill-item">
-                            <span>Python</span>
-                            <div class="progress"><div class="progress-bar" style="width: 90%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span>Django/Flask</span>
-                            <div class="progress"><div class="progress-bar" style="width: 75%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span>SQL</span>
-                            <div class="progress"><div class="progress-bar" style="width: 80%"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <h3>数据科学</h3>
-                    <div class="skill-bar">
-                        <div class="skill-item">
-                            <span>Pandas/NumPy</span>
-                            <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span>数据可视化</span>
-                            <div class="progress"><div class="progress-bar" style="width: 80%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span>机器学习</span>
-                            <div class="progress"><div class="progress-bar" style="width: 70%"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <h3>工具 & 其他</h3>
-                    <div class="skill-bar">
-                        <div class="skill-item">
-                            <span>Git/GitHub</span>
-                            <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span>Docker</span>
-                            <div class="progress"><div class="progress-bar" style="width: 65%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span>云服务</span>
-                            <div class="progress"><div class="progress-bar" style="width: 70%"></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 项目列表 -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2>🚀 我的项目</h2>
-            
-            <!-- 项目1 -->
-            <div class="project-card">
-                <div class="project-header">
-                    <h3>📊 数据可视化分析平台</h3>
-                    <span class="project-tag">Streamlit</span>
-                </div>
-                <div class="project-content">
-                    <p class="project-description">
-                        <strong>项目简介：</strong>
-                        基于 Streamlit 开发的交互式数据分析工具，支持多种数据源导入、实时图表生成和数据清洗功能。
-                        用户可以通过简单的拖拽操作完成复杂的数据分析任务。
-                    </p>
-                    <div class="project-details">
-                        <p><strong>技术栈：</strong> Python, Streamlit, Pandas, Plotly, SQLite</p>
-                        <p><strong>核心功能：</strong></p>
-                        <ul>
-                            <li>支持 CSV/Excel/JSON 多格式导入</li>
-                            <li>20+ 种可视化图表类型</li>
-                            <li>数据清洗和预处理工具</li>
-                            <li>一键生成分析报告</li>
-                        </ul>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://yourapp.streamlit.app" target="_blank" class="btn btn-primary">
-                            🌐 在线演示
-                        </a>
-                        <a href="https://github.com/yourusername/project1" target="_blank" class="btn btn-secondary">
-                            📦 查看代码
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 项目2 -->
-            <div class="project-card">
-                <div class="project-header">
-                    <h3>🤖 AI 智能聊天助手</h3>
-                    <span class="project-tag">Vercel</span>
-                </div>
-                <div class="project-content">
-                    <p class="project-description">
-                        <strong>项目简介：</strong>
-                        集成 GPT-4 的智能对话系统，支持多轮对话、上下文记忆和个性化回复。
-                        采用现代化的前端设计，提供流畅的用户体验。
-                    </p>
-                    <div class="project-details">
-                        <p><strong>技术栈：</strong> React, Next.js, OpenAI API, Tailwind CSS</p>
-                        <p><strong>核心功能：</strong></p>
-                        <ul>
-                            <li>实时流式响应</li>
-                            <li>对话历史保存</li>
-                            <li>多种对话模式（创意/严谨/平衡）</li>
-                            <li>Markdown 渲染和代码高亮</li>
-                        </ul>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://yourproject.vercel.app" target="_blank" class="btn btn-primary">
-                            🌐 在线演示
-                        </a>
-                        <a href="https://github.com/yourusername/project2" target="_blank" class="btn btn-secondary">
-                            📦 查看代码
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 项目3 -->
-            <div class="project-card">
-                <div class="project-header">
-                    <h3>📝 个人技术博客</h3>
-                    <span class="project-tag">GitHub Pages</span>
-                </div>
-                <div class="project-content">
-                    <p class="project-description">
-                        <strong>项目简介：</strong>
-                        使用静态网站生成器搭建的个人博客，记录学习笔记、技术分享和项目总结。
-                        支持 Markdown 写作，自动部署到 GitHub Pages。
-                    </p>
-                    <div class="project-details">
-                        <p><strong>技术栈：</strong> Jekyll / Hugo, HTML/CSS, JavaScript, GitHub Actions</p>
-                        <p><strong>核心功能：</strong></p>
-                        <ul>
-                            <li>Markdown 文章管理</li>
-                            <li>标签和分类系统</li>
-                            <li>全文搜索功能</li>
-                            <li>评论系统集成（Giscus）</li>
-                        </ul>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://yourusername.github.io/blog" target="_blank" class="btn btn-primary">
-                            🌐 访问博客
-                        </a>
-                        <a href="https://github.com/yourusername/blog" target="_blank" class="btn btn-secondary">
-                            📦 查看源码
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 更多项目... -->
-            <div class="project-card">
-                <div class="project-header">
-                    <h3>🎮 在线小游戏合集</h3>
-                    <span class="project-tag">纯前端</span>
-                </div>
-                <div class="project-content">
-                    <p class="project-description">
-                        <strong>项目简介：</strong>
-                        使用原生 JavaScript 开发的小游戏合集，包含贪吃蛇、俄罗斯方块、2048 等经典游戏，
-                        无需后端，纯前端实现。
-                    </p>
-                    <div class="project-details">
-                        <p><strong>技术栈：</strong> HTML5 Canvas, Vanilla JavaScript, CSS3</p>
-                        <p><strong>核心功能：</strong></p>
-                        <ul>
-                            <li>5+ 款经典小游戏</li>
-                            <li>本地排行榜</li>
-                            <li>响应式设计，支持移动端</li>
-                            <li>自定义难度设置</li>
-                        </ul>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://yourusername.github.io/games" target="_blank" class="btn btn-primary">
-                            🌐 立即游玩
-                        </a>
-                        <a href="https://github.com/yourusername/games" target="_blank" class="btn btn-secondary">
-                            📦 查看代码
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- 联系方式 -->
-    <section id="contact" class="section bg-light">
-        <div class="container">
-            <h2>📬 联系我</h2>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-icon">📧</div>
-                    <h3>Email</h3>
-                    <a href="mailto:your.email@example.com">pigletjiang@163.com</a>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">🐙</div>
-                    <h3>GitHub</h3>
-                    <a href="https://github.com/yourusername" target="_blank">@Larryppg</a>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">💼</div>
-                    <h3>LinkedIn</h3>
-                    <a href="https://linkedin.com/in/yourprofile" target="_blank">yet to be added</a>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">🐦</div>
-                    <h3>Twitter</h3>
-                    <a href="https://twitter.com/yourusername" target="_blank">yet to be added</a>
-                </div>
-            </div>
-            <div class="contact-form-note">
-                <p>💡 欢迎联系我讨论项目合作、技术交流或任何有趣的想法！</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer>
-        <p>&copy; 2024 姜若曾. Made with ❤️ using GitHub Pages</p>
-    </footer>
-
-    <script src="script.js"></script>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="projects">
+    <div class="section-head"><h2>项目选集</h2><a href="https://github.com/Larryppg?tab=repositories">全部仓库 <svg class="ic"><use href="#out"/></svg></a></div>
+    <div class="showcase">
+      <article>
+        <a class="art pdf" href="https://github.com/Larryppg/auto_pdf_translator#图片文字与原位排版效果" aria-label="查看 PDF 翻译效果">
+          <div class="sheet english"><small>01　/　EN</small><strong>Data analysis</strong><b></b><b></b><b></b><b></b></div>
+          <div class="sheet chinese"><small>01　/　中文</small><strong>数据分析</strong><b></b><b></b><b></b><b></b></div>
+          <span class="swap"><svg class="ic"><use href="#arr"/></svg></span>
+        </a>
+        <h3><a href="https://github.com/Larryppg/auto_pdf_translator">PDF 自动翻译与归档 <svg class="ic"><use href="#out"/></svg></a></h3>
+        <p>论文里的图注也要翻译。我把正文和图片中的文字分区编号，分批翻译后逐项核对，再把译文放回原来的位置。</p>
+        <div class="meta">Python · OCR · DeepSeek API</div>
+        <a class="detail" href="https://github.com/Larryppg/auto_pdf_translator#图片文字与原位排版效果">查看原文与译文对照 <svg class="ic"><use href="#out"/></svg></a>
+      </article>
+      <article>
+        <a class="art talk" href="https://github.com/Larryppg/Rehearsal" aria-label="查看 Rehearsal 项目">
+          <div class="recorder"><div class="rec"><i></i>排练中 <span>02:48 <small>/ 05:00</small></span></div>
+            <svg viewBox="0 0 350 65" class="wave"><g fill="none" stroke-linecap="round" stroke-width="3">
+              <path id="sound" d="M1 32H349" stroke="#6260ae"/><path id="silent" d="" stroke="#b8bbd8"/></g>
+              <path d="M196 1V64" stroke="#ed714d" stroke-width="1.5"/><circle cx="196" cy="4" r="3" fill="#ed714d"/></svg>
+            <div class="speakers"><b>开场</b><b>方案演示</b><b>总结</b></div></div>
+        </a>
+        <h3><a href="https://github.com/Larryppg/Rehearsal">Rehearsal <span>多人演讲排练</span><svg class="ic"><use href="#out"/></svg></a></h3>
+        <p>上一位讲得久了，下一位还能讲多久？用本地语音识别跟踪讲稿进度，提前提示超时风险，让组员一起调整发言时间。</p>
+        <div class="meta">FastAPI · WebSocket · React</div>
+        <a class="detail" href="https://github.com/Larryppg/Rehearsal/blob/main/docs/A_VERIFICATION.md">查看语音测试记录 <svg class="ic"><use href="#out"/></svg></a>
+      </article>
+    </div>
+    <div class="more">
+      <a href="https://github.com/Larryppg/CourtVision"><strong>CourtVision</strong><span>对齐两个回合的击球瞬间，和搭档一起推演补位选择。</span><svg class="ic"><use href="#out"/></svg></a>
+      <a href="https://github.com/Larryppg/stock-limit-tracker"><strong>A 股连板追踪</strong><span>按交易日查看涨停、炸板和连板高度。</span><svg class="ic"><use href="#out"/></svg></a>
+      <a href="https://github.com/Larryppg/keke-food"><strong>科科今天吃什么</strong><span>按口味和就餐记录，推荐华科校园餐厅。</span><svg class="ic"><use href="#out"/></svg></a>
+    </div>
+  </section>
+  <section class="bio" id="about">
+    <h2>关于我</h2>
+    <div>
+      <p>我是华科 2024 级生物科学与金融双学士在读学生。我关心一个工具在真实使用中容易出错的地方。比如一份 PDF 有上百个文本框，怎么知道模型有没有漏掉其中一段？</p>
+      <p>在医疗科技公司实习时，我开发了一个对话式检索工具，帮助同事核对医疗器械申报资料。后来做项目管理，我开始直接跟客户聊需求，再和开发团队讨论怎么实现。</p>
+      <p id="skills">我主要用 Python、SQL 和 TypeScript 开发，最近在探索实时协作和本地语音识别。</p>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <h2>联系我</h2><div><a href="mailto:pigletjiang@163.com">pigletjiang@163.com <svg class="ic"><use href="#out"/></svg></a>
+    <button class="copy" hidden type="button">复制邮箱</button><span aria-live="polite" id="copy-status"></span></div>
+  </section>
+</main>
+<footer class="wrap"><span>© <span id="year">2026</span> 姜若曾</span><a href="#top">回到顶部 ↑</a></footer>
 </body>
 </html>
