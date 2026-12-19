@@ -40,6 +40,35 @@ document.querySelector('#sound').setAttribute('d',wave.slice(0,39).join(' '));
 document.querySelector('#silent').setAttribute('d',wave.slice(39).join(' '));
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+// Keep the MP4 links usable without JavaScript or native dialog support.
+const player = document.querySelector('#player');
+if (player?.showModal) {
+  const video = player.querySelector('video');
+  const failure = player.querySelector('p');
+  document.querySelectorAll('.watch').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      player.querySelector('#video-title').textContent = link.getAttribute('aria-label');
+      failure.querySelector('a').href = link.href;
+      video.src = link.href;
+      player.showModal();
+      // The native controls remain available if playback requires another tap.
+      video.play().catch(() => {});
+    });
+  });
+  video.addEventListener('error', () => { failure.hidden = false; });
+  player.addEventListener('click', event => {
+    if (event.target === player) player.close();
+  });
+  player.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    failure.hidden = true;
+  });
+}
+
 const copy = document.querySelector('.copy');
 copy.hidden = false;
 copy.addEventListener('click',async()=>{

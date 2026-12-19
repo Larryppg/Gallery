@@ -14,6 +14,7 @@
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path d="M3.5 12h17M13 4l8 8-8 8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
   <symbol id="bird" viewBox="0 0 32 32"><g transform="rotate(38 16 16)">
     <path d="M6 4Q8 1 11 4Q14 1 16 4Q19 1 21 4Q24 1 26 4L21 20H11Z" fill="currentColor"/>
@@ -90,6 +91,7 @@
       </svg>
       <figcaption>
         <div><a class="project-link" href="https://github.com/Larryppg/CourtVision">CourtVision <svg class="ic"><use href="#out"/></svg></a><span>双打站位模拟</span></div>
+        <a class="watch" href="videos/courtvision.mp4" aria-label="CourtVision · 双人协作演示" title="播放 CourtVision 双人协作演示"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><b>播放</b> <time datetime="PT2M58S">02:58</time></a>
         <div class="controls" hidden>
           <button id="prev" aria-label="上一拍"><svg class="ic flip"><use href="#arr"/></svg></button>
           <output aria-live="polite" id="count">01 / 05</output>
@@ -112,7 +114,7 @@
         <div class="meta">Python · OCR · DeepSeek API</div>
         <a class="detail" href="https://github.com/Larryppg/auto_pdf_translator#图片文字与原位排版效果">查看原文与译文对照 <svg class="ic"><use href="#out"/></svg></a>
       </article>
-      <article>
+      <article id="rehearsal">
         <a class="art talk" href="https://github.com/Larryppg/Rehearsal" aria-label="查看 Rehearsal 项目">
           <div class="recorder"><div class="rec"><i></i>排练中 <span>02:48 <small>/ 05:00</small></span></div>
             <svg viewBox="0 0 350 65" class="wave"><g fill="none" stroke-linecap="round" stroke-width="3">
@@ -123,12 +125,19 @@
         <h3><a href="https://github.com/Larryppg/Rehearsal">Rehearsal <span>多人演讲排练</span><svg class="ic"><use href="#out"/></svg></a></h3>
         <p>上一位讲得久了，下一位还能讲多久？用本地语音识别跟踪讲稿进度，提前提示超时风险，让组员一起调整发言时间。</p>
         <div class="meta">FastAPI · WebSocket · React</div>
-        <a class="detail" href="https://github.com/Larryppg/Rehearsal/blob/main/docs/A_VERIFICATION.md">查看语音测试记录 <svg class="ic"><use href="#out"/></svg></a>
+        <div class="demo-links">
+          <a class="watch" href="videos/rehearsal.mp4" aria-label="Rehearsal · 多人演讲排练演示"><svg class="ic" aria-hidden="true"><use href="#play"/></svg>观看演示 <time datetime="PT1M37.5S">01:38</time></a>
+          <a class="detail" href="https://github.com/Larryppg/Rehearsal/blob/main/docs/A_VERIFICATION.md">查看语音测试记录 <svg class="ic"><use href="#out"/></svg></a>
+        </div>
       </article>
     </div>
     <div class="more">
       <a id="evidence" href="evidence.html"><strong>文档核查演示</strong><span>排名第一的资料可能已经过期。换几份虚构手册，看看答案会怎么变。</span><svg class="ic"><use href="#out"/></svg></a>
-      <a href="https://github.com/Larryppg/CourtVision"><strong>CourtVision</strong><span>对齐两个回合的击球瞬间，和搭档一起推演补位选择。</span><svg class="ic"><use href="#out"/></svg></a>
+      <div id="courtvision">
+        <a class="project-link" href="https://github.com/Larryppg/CourtVision"><strong>CourtVision</strong><svg class="ic"><use href="#out"/></svg></a>
+        <span>对齐两个回合的击球瞬间，和搭档一起推演补位选择。</span>
+        <a class="watch" href="videos/courtvision.mp4" aria-label="CourtVision · 双人协作演示"><svg class="ic" aria-hidden="true"><use href="#play"/></svg>观看演示 <time datetime="PT2M58S">02:58</time></a>
+      </div>
       <a href="https://github.com/Larryppg/stock-limit-tracker"><strong>A 股连板追踪</strong><span>按交易日查看涨停、炸板和连板高度。</span><svg class="ic"><use href="#out"/></svg></a>
       <a href="https://github.com/Larryppg/keke-food"><strong>科科今天吃什么</strong><span>按口味和就餐记录，推荐华科校园餐厅。</span><svg class="ic"><use href="#out"/></svg></a>
     </div>
@@ -146,6 +155,14 @@
     <button class="copy" hidden type="button">复制邮箱</button><span aria-live="polite" id="copy-status"></span></div>
   </section>
 </main>
+<dialog id="player" aria-labelledby="video-title">
+  <form method="dialog">
+    <strong id="video-title"></strong>
+    <button aria-label="关闭视频" autofocus>×</button>
+  </form>
+  <video controls playsinline preload="none" aria-labelledby="video-title"></video>
+  <p hidden role="alert">视频加载失败，<a>直接打开 MP4</a></p>
+</dialog>
 <footer class="wrap"><span>© <span id="year">2026</span> 姜若曾</span><a href="#top">回到顶部 ↑</a></footer>
 </body>
 </html>
