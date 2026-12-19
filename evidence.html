@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>文档核查演示 · 一份旧手册能证明什么？</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e38;--soft:#4f6670;--line:#cddbdc;--sea:#0b695c;--pale:#eaf6f1;--bg:#f6f7f3}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{max-width:990px;margin:auto;padding:26px 28px 40px}
+header,header b,.tools,.label,.tabs,.results,footer,.row,.file{display:flex;align-items:center}
+header,footer,.label,.tools{justify-content:space-between;gap:10px}
+header{font-size:14px;letter-spacing:.06em;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--sea)}
+header b{gap:10px}header span,footer,.mini{font-size:13px;color:var(--soft)}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.3;letter-spacing:-.035em;margin:28px 0 8px}
+p{margin:0} .hint{color:var(--soft);font-size:15px}
+button,input,summary{cursor:pointer}button{font:inherit;font-size:15px;border-radius:8px;padding:9px 16px;color:var(--soft);background:white;border:1px solid var(--line);transition:background .12s}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #30858b;outline-offset:3px}
+button:hover{border-color:var(--sea);color:var(--sea)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.tabs{gap:7px;margin:22px 0 16px;flex-wrap:wrap}
+.results{align-items:stretch;gap:1px;border-radius:14px;overflow:hidden;background:var(--line);border:1px solid var(--line)}
+article{width:42%;background:#fff;padding:20px 23px}
+#checked{width:58%;color:#0e5948;background:#e3f2eb}
+#checked[data-tone="warning"]{color:#714016;background:#fff1d9}
+#checked[data-tone="conflict"]{color:#813a36;background:#fcebe5}
+.label{font-weight:600;font-size:14px}
+h2{font-size:25px;margin:6px 0 5px;line-height:1.45}
+article p{font-size:15px}.faded{font-weight:400;font-size:13px}
+.tools{margin:24px 0 10px;flex-wrap:wrap}
+h3{margin:0;font-size:17px}.row{gap:15px;padding:14px 18px;background:white;border:1px solid var(--line);border-radius:10px}
+.row+.row{margin-top:7px}
+.row.off{background:transparent;border-style:dashed}
+.row.off .file,.row.off .metric{color:#5c7077}
+.rank{width:23px;font-size:17px;font-variant-numeric:tabular-nums;color:var(--sea);font-weight:650}
+.file{gap:10px;flex-wrap:wrap}.text{flex:1}.text p{font-size:14px;color:var(--soft);margin-top:2px}
+.tag{font-size:12px;font-weight:550;padding:2px 7px;border-radius:4px;color:#576970;background:#eef1f1}
+.tag.valid{background:#e0f4eb;color:#075d4a}
+.metric{display:grid;grid-template-columns:60px 60px 80px;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}
+.metric small{display:block;font-size:12px;color:var(--soft)}
+input{width:18px;height:18px;accent-color:var(--sea);margin:0} label{display:flex;align-items:center;padding:8px}
+details{margin-top:18px;color:var(--soft);font-size:14px}details p{margin-top:8px;max-width:790px}
+summary{color:var(--sea);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;align-items:baseline;flex-wrap:wrap}
+@media(max-width:675px){main{padding:18px 15px 25px}header{font-size:13px;letter-spacing:0}header span{font-size:12px}h1{margin-top:22px} .tabs{gap:4px;display:grid;grid-template-columns:repeat(3,1fr)}button{font-size:13px;padding:10px 0} .results{display:grid}article,#checked{width:100%;padding:15px 16px}h2{font-size:22px}
+.row{display:grid;grid-template-columns:20px 1fr 29px;gap:6px 8px;padding:13px 10px}.text{grid-column:2}.metric{grid-row:2;grid-column:2/4;display:flex;align-items:center;gap:13px;font-size:14px}.metric small{display:inline;margin-right:4px}.row label{grid-column:3;grid-row:1;padding:6px}.file{gap:4px 7px;font-size:15px}.rank{grid-row:1;align-self:start}.tools{gap:1px;align-items:start;flex-direction:column}.text p{font-size:13px}.hint{font-size:14px}}
+@media(max-width:370px){.metric{gap:8px;font-size:13px}.tabs button{font-size:12px}.file{font-size:14px}header b{gap:4px}}
+</style>
+</head><body><main>
+<header><b><svg width="23" height="25" viewBox="0 0 23 25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h11l5 5v14H3zM13 3v6h6M7 14l3 3 5-5"/></svg>文档核查演示</b><a style="text-decoration:none;color:inherit" href="index.html#evidence">← 返回作品集</a></header>
+<h1>星笺 V2 能导出 PDF 吗？</h1>
+<p class="hint">切换资料，比较直接采用排名第一的说法和逐份核对产品、版本后得到的结论。</p>
+<div role="group" class="tabs" aria-label="选择一组资料">
+<button data-pick="3">只有旧版和竞品</button>
+<button data-pick="7">加入现行手册</button>
+<button data-pick="15">再加冲突公告</button>
+</div>
+<div class="results" aria-live="polite" aria-atomic="true">
+<article><div class="label">只看第一条 <span class="faded">对照</span></div><h2 id="first"></h2><p id="risk"></p></article>
+<article id="checked"><div class="label">核对产品与版本 <span class="faded" id="count"></span></div><h2 id="answer"></h2><p id="reason"></p></article>
+</div>
+<div class="tools"><h3>两路检索合并后的排名</h3><span class="mini">勾选资料参与计算，分数越高排名越靠前</span></div>
+<div id="rows"></div>
+<details><summary>排名和结论是怎么算的？</summary>
+<p>语义检索关注意思相近的表达，关键词检索关注具体词语。这里预设了两份候选名单，每次只保留勾选的文件，再分别从第 1 名开始排序。每条资料的倒数排名融合分数（RRF）等于两路的 1 / (60 + 名次) 之和。用未取整的分数排序，同分按原列表顺序展示。</p>
+<p>左侧直接采用第一条资料里的功能描述。右侧仅采纳星笺 V2 的资料，缺少依据就提示补充，同版表述有冲突则交给人核查。这个演示会检查全部勾选的文件。实际应用还要确认发布日期、生效范围以及正确资料是否被检索到。</p>
+</details>
+<footer><span>候选顺序和文件内容均为预设。排序与证据判断在浏览器内完成，未调用模型。</span><span>离线示例 · 01</span></footer>
+</main>
+<script>
+const docs=[
+ {id:1,name:"星笺 V1 使用手册",line:"报表可直接导出 PDF。",tag:"旧版",yes:true,match:false},
+ {id:2,name:"云笺 V2 帮助页",line:"选择“导出 PDF”即可保存报表。",tag:"其他产品",yes:true,match:false},
+ {id:4,name:"星笺 V2 使用手册",line:"此版本仅支持导出 CSV 文件。",tag:"产品与版本相符",yes:false,match:true},
+ {id:8,name:"星笺 V2 功能公告",line:"报表支持 PDF 与 CSV 两种导出格式。",tag:"产品与版本相符",yes:true,match:true}
+]
+const $=id=>document.getElementById(id)
+const set=(id,value)=>$(id).textContent=value
+const picks=document.querySelectorAll('[data-pick]')
+const semantic=[1,4,8,2],word=[1,2,8,4]
+let mask=7
+function draw(focusId){
+ const slots=seq=>seq.filter(i=>i&mask)
+ const rank=(seq,id)=>slots(seq).indexOf(id)+1
+ const list=docs.map(d=>{
+   const s=rank(semantic,d.id),k=rank(word,d.id)
+   const score=s&&k?1/(60+s)+1/(60+k):0
+   return {...d,s,k,score}
+ }).sort((x,y)=>y.score-x.score)
+ const active=list.filter(d=>d.score>0),applicable=active.filter(d=>d.match)
+ const top=active[0]
+ picks.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pick===mask)))
+ set('count',applicable.length+' / '+active.length+' 份适用')
+ set('first',top?(top.yes?'支持导出':'不支持导出'):'没有选中资料')
+ set('risk',!top?'勾选下方文件查看结果。':'排在第一的是《'+top.name+'》。'+(top.match?'仍需核对其他同版资料。':top.id===1?'它描述的是旧版本。':'它描述的是另一个产品。'))
+ let result
+ if(!applicable.length)result=['warning','缺少证据','请补充星笺 V2 的正式资料。现有信息无法证明它是否支持导出 PDF。']
+ else if(new Set(applicable.map(d=>d.yes)).size>1)result=['conflict','资料冲突，需要复核','同版手册只写了 CSV，公告却写支持 PDF。需要核对公告生效日期与适用范围。']
+ else if(applicable[0].yes)result=['ok','公告称支持导出','依据《星笺 V2 功能公告》，可导出 PDF。实际使用时需确认公告已生效。']
+ else result=['ok','按现行手册，不支持','《星笺 V2 使用手册》明确写着仅支持 CSV，因此不能承诺支持导出 PDF。']
+ $('checked').dataset.tone=result[0]
+ set('answer',result[1]);set('reason',result[2])
+ $('rows').innerHTML=list.map((d,i)=>`<div class="row ${d.score?'':'off'}">
+ <div class="rank">${d.score?String(i+1).padStart(2,'0'):'–'}</div>
+ <div class="text"><div class="file"><strong>${d.name}</strong><span class="tag ${d.match&&d.score?'valid':''}">${d.score?d.tag:'未选'}</span></div><p>${d.line}</p></div>
+ <div class="metric"><div><small>语义</small>${d.s||'–'}</div><div><small>关键词</small>${d.k||'–'}</div><div><small>RRF</small>${d.score?d.score.toFixed(5):'–'}</div></div>
+ <label><input type="checkbox" id="doc${d.id}" aria-label="使用${d.name}" data-id="${d.id}" ${d.score?'checked':''}></label></div>`).join('')
+ if(focusId)$('doc'+focusId).focus({preventScroll:true})
+}
+picks.forEach(b=>b.onclick=()=>{mask=+b.dataset.pick;draw()})
+$('rows').onchange=e=>{const id=+e.target.dataset.id;mask^=id;draw(id)}
+draw()
+</script></body></html>
